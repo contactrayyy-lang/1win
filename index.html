@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1Win - Spin & Win 500% Bonus!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-card: #1a1a2e;
+            --accent-green: #00ff88;
+            --accent-teal: #00d4aa;
+            --accent-red: #ff4757;
+            --accent-orange: #ff6b35;
+            --accent-gold: #ffd700;
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+            padding: 12px 20px;
+            text-align: center;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+
+        .sticky-cta button {
+            background: var(--text-primary);
+            color: var(--accent-red);
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: linear-gradient(180deg, #1a1a2e 0%, var(--bg-dark) 100%);
+        }
+
+        .logo {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .headline {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 20px;
+            line-height: 1.3;
+        }
+
+        .headline span {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 30px 20px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--accent-red) 0deg 45deg,
+                var(--accent-gold) 45deg 90deg,
+                var(--accent-green) 90deg 135deg,
+                var(--accent-teal) 135deg 180deg,
+                var(--accent-orange) 180deg 225deg,
+                #9b59b6 225deg 270deg,
+                #3498db 270deg 315deg,
+                #e74c3c 315deg 360deg
+            );
+            position: relative;
+            box-shadow: 
+                0 0 0 8px #2d2d4a,
+                0 0 0 12px var(--accent-gold),
+                0 0 40px rgba(255, 215, 0, 0.3);
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .wheel::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #2d2d4a, #1a1a2e);
+            border-radius: 50%;
+            border: 4px solid var(--accent-gold);
+            z-index: 2;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 35px solid var(--accent-gold);
+            z-index: 10;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+
+        .wheel.spinning {
+            transform: rotate(1800deg);
+        }
+
+        .spin-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-teal));
+            color: #000;
+            border: none;
+            padding: 18px 35px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.4);
+            animation: pulse 1.5s infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spin-btn:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .spin-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(0, 255, 136, 0.4); }
+            50% { box-shadow: 0 8px 50px rgba(0, 255, 136, 0.7); }
+        }
+
+        .subheading {
+            font-size: 18px;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .timer-container {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(255, 107, 53, 0.2));
+            border: 2px solid var(--accent-red);
+            border-radius: 15px;
+            padding: 15px 25px;
+            display: inline-block;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .timer {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-red);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Result Modal */
+        .result-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .result-overlay.show {
+            display: flex;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #1a1a2e, #2d2d4a);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+            border: 3px solid var(--accent-gold);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .result-bonus {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .claim-btn {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse-red 1.5s infinite;
+            width: 100%;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 8px 30px rgba(255, 71, 87, 0.4); }
+            50% { box-shadow: 0 8px 50px rgba(255, 71, 87, 0.7); }
+        }
+
+        /* Trust Section */
+        .trust {
+            padding: 30px 20px;
+            background: var(--bg-card);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 20px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .trust-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .trust-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .trust-stars {
+            color: var(--accent-gold);
+            font-size: 18px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .section-title span {
+            color: var(--accent-teal);
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border-radius: 15px;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Game Showcase */
+        .game-showcase {
+            padding: 40px 20px;
+            background: linear-gradient(180deg, var(--bg-card), var(--bg-dark));
+            text-align: center;
+        }
+
+        .game-preview {
+            background: linear-gradient(135deg, #1e3a5f, #0d1b2a);
+            border-radius: 20px;
+            padding: 30px 20px;
+            max-width: 400px;
+            margin: 0 auto 25px;
+            border: 2px solid rgba(0, 212, 170, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-preview::before {
+            content: '✈️';
+            font-size: 80px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.15;
+        }
+
+        .game-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-subtitle {
+            color: var(--accent-teal);
+            font-size: 16px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .multiplier {
+            font-size: 60px;
+            font-weight: 900;
+            color: var(--accent-green);
+            animation: flicker 2s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 24px;
+        }
+
+        .feature-text {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            padding: 40px 20px;
+        }
+
+        .winners {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .winner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .winner-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .winner-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .winner-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .winner-location {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .winner-amount {
+            font-weight: 700;
+            color: var(--accent-green);
+            font-size: 16px;
+        }
+
+        .winner-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 40px 20px;
+            background: var(--bg-card);
+        }
+
+        .faq-list {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-question::before {
+            content: '❓';
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+            padding-left: 32px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 50px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-dark), #1a1a2e);
+        }
+
+        .cta-text {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .cta-text span {
+            color: var(--accent-gold);
+        }
+
+        .main-cta-btn {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 35px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse-red 1.5s infinite;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta-note {
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            background: #0a0a0a;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .headline {
+                font-size: 36px;
+            }
+
+            .wheel-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .trust-grid {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 600px;
+            }
+
+            .steps {
+                flex-direction: row;
+                flex-wrap: wrap;
+                max-width: 600px;
+            }
+
+            .step {
+                flex: 1;
+                min-width: 200px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .features {
+                flex-direction: row;
+                flex-wrap: wrap;
+                max-width: 600px;
+            }
+
+            .feature {
+                flex: 1;
+                min-width: 180px;
+            }
+
+            .winners {
+                flex-direction: row;
+                flex-wrap: wrap;
+                max-width: 800px;
+            }
+
+            .winner {
+                flex: 1;
+                min-width: 280px;
+            }
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1999;
+            display: none;
+        }
+
+        .confetti.active {
+            display: block;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="stickyCta">
+        <button onclick="scrollToWheel()">🎡 SPIN & CLAIM 500% BONUS</button>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti" id="confetti"></div>
+
+    <!-- Result Modal -->
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-card">
+            <div class="result-emoji">🎉🎊🎉</div>
+            <div class="result-title">Congratulations!</div>
+            <div class="result-bonus">500% BONUS</div>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;">Your exclusive bonus is waiting! Claim now before it expires.</p>
+            <button class="claim-btn" onclick="claimBonus()">💰 CLAIM BONUS NOW</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <img src="data:image/avif;base64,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" alt="1Win" class="logo">
+        <div class="tagline">Watch. Time. Win.</div>
+        <h1 class="headline">🎡 Spin Your Luck Wheel<br>Get <span>500% Bonus!</span></h1>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <p class="subheading">⚡ You've been selected for 500% Welcome Bonus!</p>
+        
+        <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <div class="wheel" id="wheel"></div>
+            <button class="spin-btn" id="spinBtn" onclick="spinWheel()">SPIN NOW</button>
+        </div>
+
+        <div class="timer-container">
+            <div class="timer-label">⏰ Offer expires in</div>
+            <div class="timer" id="timer">12:00</div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <div class="trust-number">2M+</div>
+                <div class="trust-label">Active Players</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">₹50Cr+</div>
+                <div class="trust-label">Paid Out</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">🔒</div>
+                <div class="trust-label">Licensed & Secure</div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-stars">★★★★★</div>
+                <div class="trust-label">4.8/5 Rating</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It <span>Works</span> 🎯</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">🎡 Spin the Wheel</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">🎁 See Your Prize</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">💰 Claim Bonus</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-text">✈️ Play Aviator & Win</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Showcase -->
+    <section class="game-showcase">
+        <h2 class="section-title">Play <span>Aviator</span> ✈️</h2>
+        <div class="game-preview">
+            <div class="game-title">AVIATOR</div>
+            <div class="game-subtitle">30-Second Rounds</div>
+            <div class="multiplier" id="multiplier">x1.00</div>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🎮</span>
+                <span class="feature-text">You Control When to Cashout</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-text">Instant Payouts</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📈</span>
+                <span class="feature-text">Real-Time Multipliers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <h2 class="section-title">Recent <span>Winners</span> 🏆</h2>
+        <div class="winners" id="winners">
+            <div class="winner">
+                <div class="winner-info">
+                    <div class="winner-avatar">🎉</div>
+                    <div>
+                        <div class="winner-name">Rahul K.</div>
+                        <div class="winner-location">Delhi</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="winner-amount">₹5,00,000</div>
+                    <div class="winner-time">2 mins ago</div>
+                </div>
+            </div>
+            <div class="winner">
+                <div class="winner-info">
+                    <div class="winner-avatar">💰</div>
+                    <div>
+                        <div class="winner-name">Priya S.</div>
+                        <div class="winner-location">Jaipur</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="winner-amount">₹2,35,000</div>
+                    <div class="winner-time">5 mins ago</div>
+                </div>
+            </div>
+            <div class="winner">
+                <div class="winner-info">
+                    <div class="winner-avatar">🏆</div>
+                    <div>
+                        <div class="winner-name">Amit P.</div>
+                        <div class="winner-location">Lucknow</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="winner-amount">₹1,80,000</div>
+                    <div class="winner-time">8 mins ago</div>
+                </div>
+            </div>
+            <div class="winner">
+                <div class="winner-info">
+                    <div class="winner-avatar">⭐</div>
+                    <div>
+                        <div class="winner-name">Neha R.</div>
+                        <div class="winner-location">Indore</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="winner-amount">₹3,45,000</div>
+                    <div class="winner-time">12 mins ago</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2 class="section-title">Frequently <span>Asked</span></h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">Is this safe and secure?</div>
+                <div class="faq-answer">Absolutely! We use 256-bit SSL encryption and are fully licensed. Your data and transactions are 100% protected.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How fast is cashout?</div>
+                <div class="faq-answer">Super fast! Most withdrawals are processed within minutes. We support UPI, Bank Transfer, and popular e-wallets.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What if I don't win the spin?</div>
+                <div class="faq-answer">Every spin is a winner! You're guaranteed to receive a bonus. The wheel determines your bonus amount - today everyone gets the 500% maximum!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <p class="cta-text">🎰 Don't Miss Out!<br>Your <span>500% Bonus</span> Awaits!</p>
+        <button class="main-cta-btn" onclick="scrollToWheel()">🎡 SPIN & CLAIM 500% BONUS</button>
+        <p class="cta-note">⚡ Limited time offer • Instant activation</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">© 2024 1Win. Play Responsibly.</p>
+        <div class="age-badge">18+</div>
+    </footer>
+
+    <script>
+        // ==================== CONFIGURATION ====================
+        // Affiliate URL is now handled by the tracking script at bottom of page
+        
+        // ==================== TIMER ====================
+        let timeLeft = 12 * 60; // 12 minutes in seconds
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+            } else {
+                // Reset timer when it hits 0
+                timeLeft = 12 * 60;
+            }
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // ==================== STICKY CTA ====================
+        let hasSpun = false;
+        
+        window.addEventListener('scroll', () => {
+            const heroSection = document.getElementById('heroSection');
+            const stickyCta = document.getElementById('stickyCta');
+            const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+            
+            if (window.scrollY > heroBottom && !hasSpun) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+        
+        function scrollToWheel() {
+            console.log('[CLICK] Scroll to wheel button clicked');
+            document.getElementById('heroSection').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+        
+        // ==================== SPIN WHEEL ====================
+        function spinWheel() {
+            console.log('[CLICK] Spin wheel button clicked');
+            
+            const wheel = document.getElementById('wheel');
+            const spinBtn = document.getElementById('spinBtn');
+            
+            // Disable button
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'SPINNING...';
+            
+            // Add spinning class
+            wheel.classList.add('spinning');
+            
+            console.log('[SPIN] Wheel spinning started');
+            
+            // Show result after 3 seconds
+            setTimeout(() => {
+                console.log('[SPIN] Wheel spinning completed');
+                hasSpun = true;
+                showResult();
+            }, 3500);
+        }
+        
+        // ==================== SHOW RESULT ====================
+        function showResult() {
+            console.log('[RESULT] Showing result modal');
+            
+            // Show confetti
+            createConfetti();
+            
+            // Show result overlay
+            document.getElementById('resultOverlay').classList.add('show');
+            
+            // Hide sticky CTA
+            document.getElementById('stickyCta').classList.remove('visible');
+        }
+        
+        // ==================== CLAIM BONUS ====================
+        function claimBonus() {
+            console.log('[CLICK] Claim bonus button clicked');
+            
+            // Use global affiliateUrl set by tracking script, or build it
+            let finalUrl = window.affiliateUrl;
+            if (!finalUrl) {
+                const params = new URLSearchParams(window.location.search);
+                const clickid = params.get('clickid');
+                finalUrl = 'https://1wvqad.life/v3/aviator-fire?p=4284';
+                if (clickid) {
+                    finalUrl += '&sub1=' + encodeURIComponent(clickid);
+                }
+            }
+            
+            console.log('[REDIRECT] Redirecting to:', finalUrl);
+            console.log('[CONVERSION] User converted - redirecting to affiliate link');
+            
+            // Redirect to affiliate URL
+            window.open(finalUrl, '_blank');
+        }
+        
+        // ==================== CONFETTI ====================
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            confettiContainer.classList.add('active');
+            
+            const colors = ['#ff4757', '#ffd700', '#00ff88', '#00d4aa', '#ff6b35', '#9b59b6'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confettiContainer.appendChild(confetti);
+            }
+            
+            // Remove confetti after animation
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+                confettiContainer.classList.remove('active');
+            }, 5000);
+        }
+        
+        // ==================== MULTIPLIER ANIMATION ====================
+        function animateMultiplier() {
+            const multiplierEl = document.getElementById('multiplier');
+            let value = 1.00;
+            
+            setInterval(() => {
+                value += Math.random() * 0.5;
+                if (value > 15) value = 1.00;
+                multiplierEl.textContent = 'x' + value.toFixed(2);
+            }, 500);
+        }
+        
+        animateMultiplier();
+        
+        // ==================== LOG PAGE LOAD ====================
+        console.log('[PAGEVIEW] Landing page loaded');
+        console.log('[CONFIG] Base Affiliate URL: https://1wvqad.life/v3/aviator-fire?p=4284');
+        const urlParams = new URLSearchParams(window.location.search);
+        const pageClickId = urlParams.get('clickid');
+        console.log('[TRACKING] ClickID detected:', pageClickId || 'none');
+    </script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const clickid = params.get('clickid');
+
+  let finalUrl = 'https://1wvqad.life/v3/aviator-fire?p=4284';
+  if (clickid) {
+    finalUrl += '&sub1=' + encodeURIComponent(clickid);
+  }
+
+  // Store finalUrl globally so other functions can access it
+  window.affiliateUrl = finalUrl;
+
+  // Function to bind click handlers to buttons
+  function bindButtons() {
+    document.querySelectorAll('a, button').forEach(el => {
+      const text = (el.innerText || '').toLowerCase();
+
+      // Match CTA keywords
+      if (
+        text.includes('spin & claim 500% bonus') ||
+        text.includes('claim bonus now') ||
+        text.includes('register') ||
+        text.includes('start')
+      ) {
+        el.onclick = function (e) {
+          e.preventDefault();
+          console.log('[CLICK] CTA button clicked, redirecting with clickid:', clickid);
+          window.open(finalUrl, '_blank');
+        };
+      }
+    });
+  }
+
+  // Run immediately on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindButtons);
+  } else {
+    bindButtons();
+  }
+
+  // Also watch for popup content being added (for the result modal)
+  const observer = new MutationObserver(() => {
+    bindButtons();
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
